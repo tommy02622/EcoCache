@@ -1,7 +1,6 @@
-import requests
 from datetime import datetime
 from zoneinfo import ZoneInfo
-import config  # 기존 설정값 참조
+from cache_policy import adaptive_threshold
 
 class CarbonAdaptiveOptimizer:
     def __init__(self):
@@ -29,17 +28,7 @@ class CarbonAdaptiveOptimizer:
         if ci is None:
             ci = self.get_current_ci()
 
-        base_theta = config.QA_SIMILARITY_THRESHOLD  # 0.75
-        alpha = 0.15  # 조정 계수 (2주차 실험 대상)
-
-        # CI 350~500 범위를 0~1로 정규화 및 범위 제한(Clamping)
-        ci_norm = (ci - 350) / 150
-        ci_norm = max(0.0, min(1.0, ci_norm))
-
-        # 핵심 수식: CI가 높을수록 theta는 낮아짐 (캐시 히트 유도)
-        theta = base_theta - (alpha * (ci_norm - 0.5))
-        theta = max(theta_min, min(theta_max, theta))
-        return round(theta, 4)
+        return adaptive_threshold(ci, alpha, minimum=theta_min, maximum=theta_max)
 
 # ── query.py 연동을 위한 싱글톤 인터페이스 (추가 권장) ──────────────────────
 _optimizer = None

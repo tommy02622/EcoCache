@@ -83,30 +83,19 @@ def search_with_metrics(
     return carbon_monitor.run(stage_name, run_search, extra=extra)
 
 
-def rag_search(query: str, filters: dict | None = None) -> dict:
-    qa_results, qa_metrics = search_with_metrics(query, config.COLLECTION_QA, top_k=3, filters=filters)
-    qa_top1 = qa_results[0]["score"] if qa_results else None
+def rag_search(query: str, filters: dict | None = None, *,
+               threshold: float | None = None, cache_enabled: bool = True) -> dict:
+    from cache_policy import route_retrieval
 
-    if qa_results and qa_top1 >= config.QA_SIMILARITY_THRESHOLD:
-        return {
-            "source": "qa_pairs",
-            "results": qa_results,
-            "query": query,
-            "qa_top1_score": qa_top1,
-            "metrics": {"qa_retrieval": qa_metrics},
-        }
-
-    doc_results, doc_metrics = search_with_metrics(query, config.COLLECTION_DOCS, top_k=3, filters=filters)
-    return {
-        "source": "documents",
-        "results": doc_results,
-        "query": query,
-        "qa_top1_score": qa_top1,
-        "metrics": {
-            "qa_retrieval": qa_metrics,
-            "documents_retrieval": doc_metrics,
-        },
-    }
+    active_threshold = config.QA_SIMILARITY_THRESHOLD if threshold is None else threshold
+    result = route_retrieval(
+        lambda: search_with_metrics(query, config.COLLECTION_QA, top_k=3, filters=filters),
+        lambda: search_with_metrics(query, config.COLLECTION_DOCS, top_k=3, filters=filters),
+        threshold=active_threshold,
+        cache_enabled=cache_enabled,
+    )
+    return {**result, "query": query, "cache_enabled": cache_enabled,
+            "qa_threshold": active_threshold if cache_enabled else None}
 
 
 def _config_snapshot() -> dict:
@@ -148,7 +137,9 @@ def _doc_summary(payload: dict) -> dict:
 def log_result(result: dict, log_file: str | Path = "eval_log.jsonl", filters: dict | None = None) -> None:
     entry = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "config": _config_snapshot(),
+        "config": {**_config_snapshot(),
+                   "qa_similarity_threshold": result.get("qa_threshold", config.QA_SIMILARITY_THRESHOLD),
+                   "cache_enabled": result.get("cache_enabled", True)},
         "query": result["query"],
         "filters": filters,
         "source": result["source"],

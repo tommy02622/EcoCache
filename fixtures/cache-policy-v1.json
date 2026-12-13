@@ -1,0 +1,113 @@
+{
+  "fixture_version": 1,
+  "cases": [
+    {
+      "id": "exact",
+      "query": "정기 장학금 신청 마감일은?",
+      "ci": 415,
+      "qa_score": 0.98,
+      "qa_doc": "scholar",
+      "docs_doc": "scholar",
+      "expected_doc": "scholar"
+    },
+    {
+      "id": "paraphrase",
+      "query": "장학금 언제까지 내야 해요?",
+      "ci": 430,
+      "qa_score": 0.85,
+      "qa_doc": "scholar",
+      "docs_doc": "scholar",
+      "expected_doc": "scholar"
+    },
+    {
+      "id": "entity-swap",
+      "query": "근로 장학금 마감일은?",
+      "ci": 500,
+      "qa_score": 0.84,
+      "qa_doc": "scholar",
+      "docs_doc": "work-study",
+      "expected_doc": "work-study"
+    },
+    {
+      "id": "year-swap",
+      "query": "내년 장학금 신청 마감은?",
+      "ci": 475,
+      "qa_score": 0.91,
+      "qa_doc": "scholar",
+      "docs_doc": "scholar-next",
+      "expected_doc": "scholar-next"
+    },
+    {
+      "id": "carbon-high",
+      "query": "도서관 연장 운영 시간?",
+      "ci": 500,
+      "qa_score": 0.74,
+      "qa_doc": "library",
+      "docs_doc": "library",
+      "expected_doc": "library"
+    },
+    {
+      "id": "carbon-low",
+      "query": "도서관 연장 운영 시간 알려줘",
+      "ci": 350,
+      "qa_score": 0.74,
+      "qa_doc": "library",
+      "docs_doc": "library",
+      "expected_doc": "library"
+    },
+    {
+      "id": "exact-boundary",
+      "query": "주말 도서관 운영 시간?",
+      "ci": 425,
+      "qa_score": 0.9,
+      "qa_doc": "library-weekend",
+      "docs_doc": "library-weekend",
+      "expected_doc": "library-weekend"
+    },
+    {
+      "id": "empty-cache",
+      "query": "셔틀버스 마지막 차 시간?",
+      "ci": 425,
+      "qa_score": null,
+      "qa_doc": null,
+      "docs_doc": "shuttle",
+      "expected_doc": "shuttle"
+    },
+    {
+      "id": "empty-fallback",
+      "query": "실습실 예약은 어디서?",
+      "ci": 425,
+      "qa_score": 0.2,
+      "qa_doc": "library",
+      "docs_doc": null,
+      "expected_doc": "lab"
+    },
+    {
+      "id": "cache-rescue",
+      "query": "등록금 영수증 발급 방법?",
+      "ci": 425,
+      "qa_score": 0.94,
+      "qa_doc": "receipt",
+      "docs_doc": "payment",
+      "expected_doc": "receipt"
+    },
+    {
+      "id": "out-of-domain",
+      "query": "다른 학교 식당의 오늘 메뉴는?",
+      "ci": 500,
+      "qa_score": 0.69,
+      "qa_doc": "cafeteria",
+      "docs_doc": null,
+      "expected_doc": null
+    },
+    {
+      "id": "close-conflict",
+      "query": "학교 식당 조식 운영?",
+      "ci": 430,
+      "qa_score": 0.76,
+      "qa_doc": "cafeteria",
+      "docs_doc": "breakfast",
+      "expected_doc": "breakfast"
+    }
+  ]
+}

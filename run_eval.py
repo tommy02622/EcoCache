@@ -14,7 +14,7 @@ test_queries.json의 질문 세트를 일괄 실행하고
   python run_eval.py --summary-only          # 기존 로그 파일 요약만 출력
 
 모드별 동작:
-  b1    QA_SIMILARITY_THRESHOLD=1.1 → 캐시 히트 불가 → 항상 documents fallback
+  b1    QA 검색 없이 바로 documents 검색
   b2    QA_SIMILARITY_THRESHOLD=0.90 고정
   ciasc 민상님 CI 연동 모듈로 θ(t)를 동적으로 결정 (config.CIASC_* 설정 참고)
 """
@@ -34,7 +34,7 @@ warnings.filterwarnings("ignore")
 MODES = {
     "b1": {
         "label": "B1 (No Cache)",
-        "threshold": 1.1,       # 사실상 캐시 비활성 — 어떤 QA도 히트 불가
+        "threshold": None,      # QA 검색을 건너뜀
         "log_suffix": "b1",
     },
     "b2": {
@@ -50,41 +50,13 @@ MODES = {
 }
 
 def _get_ciasc_threshold(alpha: float = 0.15) -> float:
-    """
-    민상님 carbon_optimizer.py의 CarbonAdaptiveOptimizer를 통해
-    현재 한국 시간 기준 CI를 조회하고 θ(t)를 동적으로 반환합니다.
+    from carbon_optimizer import get_optimizer
 
-    수식: θ = 0.75 − alpha × (ci_norm − 0.5)
-    ci_norm = clamp((CI − 350) / 150, 0, 1)
-    범위: [0.70, 0.95]
-    """
-    try:
-        from carbon_optimizer import get_optimizer
-        opt   = get_optimizer()
-        ci    = opt.get_current_ci()
-        theta = opt.get_adaptive_threshold(alpha=alpha)
-        print(f"  [CIASC] 현재 CI={ci:.0f} gCO2/kWh, α={alpha} → θ(t)={theta:.4f}")
-        return theta
-    except ImportError:
-        print("  [CIASC] ⚠ carbon_optimizer 모듈 없음 → fallback θ=0.7375 사용")
-        return 0.7375
-
-
-def apply_mode(mode: str, alpha: float = 0.15) -> float:
-    """
-    모드에 맞게 config.QA_SIMILARITY_THRESHOLD를 덮어쓰고
-    실제 적용된 threshold를 반환합니다.
-    """
-    cfg = MODES[mode]
-    if mode == "ciasc":
-        threshold = _get_ciasc_threshold(alpha=alpha)
-    else:
-        threshold = cfg["threshold"]
-
-    import config
-
-    config.QA_SIMILARITY_THRESHOLD = threshold
-    return threshold
+    opt = get_optimizer()
+    ci = opt.get_current_ci()
+    theta = opt.get_adaptive_threshold(ci=ci, alpha=alpha)
+    print(f"  [CIASC] 현재 CI={ci:.0f} gCO2/kWh, α={alpha} → θ(t)={theta:.4f}")
+    return theta
 
 
 # ── 평가 실행 ─────────────────────────────────────────────────────────────────
@@ -105,12 +77,13 @@ def run_eval(test_file: Path, log_file: Path,
             return []
 
     mode_label = MODES[mode]["label"]
-    threshold  = apply_mode(mode, alpha=alpha)
+    threshold = MODES[mode]["threshold"]
 
     print(f"\n{'='*60}")
     print(f" EcoCache 평가 실행")
     print(f" 모드    : {mode_label}")
-    print(f" 임계값  : {threshold:.4f}")
+    if threshold is not None:
+        print(f" 임계값  : {threshold:.4f}")
     print(f" 질문 수 : {len(tests)} | 로그: {log_file}")
     if category_filter:
         print(f" 카테고리 필터: {category_filter}")
@@ -129,12 +102,12 @@ def run_eval(test_file: Path, log_file: Path,
 
         # CIASC는 질문마다 θ(t) 재계산
         if mode == "ciasc":
-            threshold = apply_mode("ciasc", alpha=alpha)
+            threshold = _get_ciasc_threshold(alpha=alpha)
 
         print(f"[{i:02d}/{len(tests)}] {tid} ({test.get('category','')}) — {query[:50]}")
 
         t_start = time.perf_counter()
-        result  = rag_search(query)
+        result = rag_search(query, threshold=threshold, cache_enabled=mode != "b1")
         latency_ms = (time.perf_counter() - t_start) * 1000
 
         log_result(result, log_file=log_file)
