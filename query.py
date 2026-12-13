@@ -129,6 +129,7 @@ def _config_snapshot() -> dict:
 def _qa_summary(payload: dict) -> dict:
     return {
         "qa_id": payload.get("qa_id", ""),
+        "source_doc_id": payload.get("source_doc_id", ""),
         "question": payload.get("question", ""),
         "answer": payload.get("answer", "")[:120],
     }

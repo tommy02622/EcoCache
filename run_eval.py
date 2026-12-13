@@ -28,9 +28,6 @@ from pathlib import Path
 
 warnings.filterwarnings("ignore")
 
-import config
-import query as Q
-from query import log_result, rag_search
 
 # ── 모드 설정 ─────────────────────────────────────────────────────────────────
 
@@ -84,8 +81,9 @@ def apply_mode(mode: str, alpha: float = 0.15) -> float:
     else:
         threshold = cfg["threshold"]
 
+    import config
+
     config.QA_SIMILARITY_THRESHOLD = threshold
-    Q.config.QA_SIMILARITY_THRESHOLD = threshold
     return threshold
 
 
@@ -96,6 +94,8 @@ def run_eval(test_file: Path, log_file: Path,
              mode: str = "b2",
              alpha: float = 0.15) -> list[dict]:
     """test_queries.json을 읽어 전체 실행, 결과 반환."""
+    from query import log_result, rag_search
+
     tests = json.loads(test_file.read_text(encoding="utf-8"))
 
     if category_filter:
@@ -139,8 +139,8 @@ def run_eval(test_file: Path, log_file: Path,
 
         log_result(result, log_file=log_file)
 
-        # 탄소 수집 (carbon_monitor가 result에 metrics를 붙여주는 경우)
-        carbon_metrics = result.get("carbon_metrics", {})
+        # Query results carry measured metrics under this key.
+        carbon_metrics = result.get("metrics", {})
         query_co2_g    = sum(
             v.get("co2_g", 0.0)
             for v in carbon_metrics.values()
@@ -292,7 +292,7 @@ def print_comparison(base_dir: Path = Path(".")) -> None:
 
         rows.append({
             "label":      cfg["label"],
-            "accuracy":   f"{avg_top1:.2f}",
+            "similarity":   f"{avg_top1:.2f}",
             "co2_g":      f"{total_co2:.4f}",
             "hit_rate":   f"{cache_hits/total*100:.1f}%",
         })
@@ -304,10 +304,10 @@ def print_comparison(base_dir: Path = Path(".")) -> None:
     print(f"\n{'='*60}")
     print(f" 논문 표 1 비교")
     print(f"{'='*60}")
-    print(f"  {'설정':<28} {'정확도':>8} {'탄소(g)':>10} {'히트율':>8}")
+    print(f"  {'설정':<28} {'유사도':>8} {'탄소(g)':>10} {'히트율':>8}")
     print(f"  {'─'*56}")
     for r in rows:
-        print(f"  {r['label']:<28} {r['accuracy']:>8} {r['co2_g']:>10} {r['hit_rate']:>8}")
+        print(f"  {r['label']:<28} {r['similarity']:>8} {r['co2_g']:>10} {r['hit_rate']:>8}")
     print(f"{'='*60}\n")
 
 
