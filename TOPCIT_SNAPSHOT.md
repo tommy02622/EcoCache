@@ -45,3 +45,19 @@ The isolated process timed query execution only with a prebuilt index/cache;
 differences at this scale do not establish a latency advantage. This does not
 measure model accuracy, production latency, energy or emissions. The parser
 supports the two TOPCIT date fields only, not general notice Q&A.
+
+## Source precedence and conflicting evidence
+
+The offline parser tracks each date's origin separately from its provisional flag.
+A dedicated round notice beats the annual schedule regardless of BM25 score.
+If sources at the highest available rank disagree on the date, the system
+abstains instead of picking or caching the closest phrasing. Duplicate notices
+with the same date still return a cited answer. Explicit supersession chains and
+live external updates are not implemented.
+
+Three synthetic regression cases cover a lexically stronger annual table,
+conflicting dedicated notices in both document orders, and agreeing duplicates.
+Before this change, the first case could return the annual date and the
+conflicting case could cache one arbitrary date. These regression fixtures are
+not new public notice dates. The frozen 14-case development results above still
+match; only the offline demo is changed.

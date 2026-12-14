@@ -26,6 +26,7 @@ class Fact:
     provisional: bool
     citation: str
     url: str
+    source_kind: str
 
 
 FULL_DATE = re.compile(r"(20\d\d)\s*[.년/-]\s*(\d{1,2})\s*[.월/-]\s*(\d{1,2})")
@@ -51,7 +52,7 @@ def extract(doc):
             line = re.search(rf"^\s*{label}\s*:\s*(.*)$", raw, flags=re.M)
             match = FULL_DATE.search(line.group(1)) if line else None
             if match:
-                facts.append(Fact(int(header.group(1)), field, make_date(match.groups()), False, citation, url))
+                facts.append(Fact(int(header.group(1)), field, make_date(match.groups()), False, citation, url, "round_notice"))
     if "연간" in title and "단체 접수일자" in raw:
         for line in raw.splitlines():
             cols = [col.strip() for col in line.strip().strip("|").split("|")]
@@ -64,9 +65,9 @@ def extract(doc):
             exam = FULL_DATE.search(cols[2])
             if start_date and sep and (long_end or short_end):
                 parts = long_end.groups() if long_end else (start_date[1], *short_end.groups())
-                facts.append(Fact(int(row[1]), "group_deadline", make_date(parts), True, citation, url))
+                facts.append(Fact(int(row[1]), "group_deadline", make_date(parts), True, citation, url, "annual_schedule"))
             if exam:
-                facts.append(Fact(int(row[1]), "exam_date", make_date(exam.groups()), False, citation, url))
+                facts.append(Fact(int(row[1]), "exam_date", make_date(exam.groups()), False, citation, url, "annual_schedule"))
     return facts
 
 
@@ -117,8 +118,16 @@ class Retriever:
                         for t in q if counts[t])
             for fact in facts:
                 if (fact.round, fact.field) == key:
-                    matches.append((fact.provisional, -score, fact.citation, fact))
-        return [pair[-1] for pair in sorted(matches, key=lambda pair: pair[:3])]
+                    matches.append((fact.source_kind != "round_notice", -score, fact.citation, fact))
+        if not matches:
+            return []
+        # Authority beats textual similarity. Where sources of the highest
+        # authority disagree without an explicit revision relationship, abstain.
+        best_rank = min(row[0] for row in matches)
+        highest = [row for row in matches if row[0] == best_rank]
+        if len({row[-1].date for row in highest}) != 1:
+            return []
+        return [row[-1] for row in sorted(highest, key=lambda row: row[1:3])]
 
     def search(self, query, *, mode="no_cache", ci=425):
         threshold = adaptive_threshold(ci) if mode == "adaptive" else 0.90
