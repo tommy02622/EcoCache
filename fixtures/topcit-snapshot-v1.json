@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "cache_seeds": [
+    "25회 TOPCIT 인하대 단체 신청은 언제 마감되나요?",
+    "26회 TOPCIT 단체 접수 종료일이 궁금해요",
+    "25회 TOPCIT 평가 일정에서 시험 보는 날짜가 언제인가요?"
+  ],
+  "unseen": [
+    {
+      "id": "deadline-plain",
+      "query": "25회 TOPCIT 인하대 단체 신청은 언제 마감돼요?",
+      "expected": {
+        "round": 25,
+        "field": "group_deadline",
+        "date": "2026-04-08",
+        "provisional": false,
+        "citation": "inha_notice_002"
+      },
+      "ci": 420
+    },
+    {
+      "id": "deadline-indirect",
+      "query": "제25회 TOPCIT 학교를 통해 접수하려면 마지막 날이 며칠이죠?",
+      "expected": {
+        "round": 25,
+        "field": "group_deadline",
+        "date": "2026-04-08",
+        "provisional": false,
+        "citation": "inha_notice_002"
+      },
+      "ci": 470
+    },
+    {
+      "id": "deadline-distractor",
+      "query": "25회 TOPCIT 단체 접수 동의일 말고, 신청기한 자체를 알려줘",
+      "expected": {
+        "round": 25,
+        "field": "group_deadline",
+        "date": "2026-04-08",
+        "provisional": false,
+        "citation": "inha_notice_002"
+      },
+      "ci": 390
+    },
+    {
+      "id": "deadline-next",
+      "query": "26회 TOPCIT 단체등록은 며칠까지 받나요?",
+      "expected": {
+        "round": 26,
+        "field": "group_deadline",
+        "date": "2026-09-04",
+        "provisional": true,
+        "citation": "inha_notice_014"
+      },
+      "ci": 470
+    },
+    {
+      "id": "deadline-provisional",
+      "query": "26회차 TOPCIT 단체 접수 종료일이 궁금합니다",
+      "expected": {
+        "round": 26,
+        "field": "group_deadline",
+        "date": "2026-09-04",
+        "provisional": true,
+        "citation": "inha_notice_014"
+      },
+      "ci": 420
+    },
+    {
+      "id": "deadline-typo",
+      "query": "탑싯 제26회 학교 단체 접수 마감은?",
+      "expected": {
+        "round": 26,
+        "field": "group_deadline",
+        "date": "2026-09-04",
+        "provisional": true,
+        "citation": "inha_notice_014"
+      },
+      "ci": 490
+    },
+    {
+      "id": "exam-plain",
+      "query": "25회 TOPCIT 평가 일정에서 시험 보는 날짜가 언제예요?",
+      "expected": {
+        "round": 25,
+        "field": "exam_date",
+        "date": "2026-05-16",
+        "provisional": false,
+        "citation": "inha_notice_002"
+      },
+      "ci": 410
+    },
+    {
+      "id": "exam-indirect",
+      "query": "제25회 TOPCIT 시험을 언제 치나요?",
+      "expected": {
+        "round": 25,
+        "field": "exam_date",
+        "date": "2026-05-16",
+        "provisional": false,
+        "citation": "inha_notice_002"
+      },
+      "ci": 480
+    },
+    {
+      "id": "exam-typo",
+      "query": "토픽시트 25차 응시 당일 날짜 좀",
+      "expected": {
+        "round": 25,
+        "field": "exam_date",
+        "date": "2026-05-16",
+        "provisional": false,
+        "citation": "inha_notice_002"
+      },
+      "ci": 490
+    },
+    {
+      "id": "unknown-round",
+      "query": "TOPCIT 27회 학교 단체 신청은 언제 끝나요?",
+      "expected": null,
+      "ci": 490
+    },
+    {
+      "id": "unknown-field",
+      "query": "25회 TOPCIT 단체접수 보증금 납부일이 언제예요?",
+      "expected": null,
+      "ci": 480
+    },
+    {
+      "id": "unknown-personal",
+      "query": "TOPCIT 25회 개인 접수 마감이요",
+      "expected": null,
+      "ci": 430
+    },
+    {
+      "id": "unknown-ambiguity",
+      "query": "제25회 TOPCIT 단체 접수 마감과 시험 날짜 둘 다 알려줘",
+      "expected": null,
+      "ci": 410
+    },
+    {
+      "id": "unknown-domain",
+      "query": "25회 정기 경진대회 단체 신청 마감 언제예요?",
+      "expected": null,
+      "ci": 450
+    }
+  ]
+}
