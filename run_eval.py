@@ -59,6 +59,9 @@ def _get_ciasc_threshold(alpha: float = 0.15) -> float:
     return theta
 
 
+CARBON_SOURCES = ("legacy-proxy", "gb-neso", "kr-kpx-mix")
+
+
 # ── 평가 실행 ─────────────────────────────────────────────────────────────────
 
 def run_eval(test_file: Path, log_file: Path,
@@ -67,14 +70,17 @@ def run_eval(test_file: Path, log_file: Path,
              alpha: float = 0.15, *, carbon_source: str = "legacy-proxy") -> list[dict]:
     """test_queries.json을 읽어 전체 실행, 결과 반환."""
     from query import log_result, rag_search
-    if carbon_source not in {"legacy-proxy", "gb-neso"}:
+    if carbon_source not in CARBON_SOURCES:
         raise ValueError("unknown carbon source")
-    if carbon_source == "gb-neso" and mode != "ciasc":
-        raise ValueError("GB NESO is only available in CIASC mode")
+    if carbon_source != "legacy-proxy" and mode != "ciasc":
+        raise ValueError("Live carbon sources require CIASC mode")
     live_signal = None
     if carbon_source == "gb-neso":
         from carbon_signal import NesoSource
         live_signal = NesoSource()
+    elif carbon_source == "kr-kpx-mix":
+        from kpx_signal import KpxMixSource
+        live_signal = KpxMixSource()
 
     tests = json.loads(test_file.read_text(encoding="utf-8"))
 
@@ -360,21 +366,22 @@ if __name__ == "__main__":
     parser.add_argument("--category",     default=None)
     parser.add_argument("--alpha",         type=float, default=0.15,
                         help="CIASC α값 (기본: 0.15, 논문 실험: 0.25 / 0.50 / 1.00)")
-    parser.add_argument("--carbon-source", choices=("legacy-proxy", "gb-neso"), default="legacy-proxy",
-                        help="CIASC only: legacy Korean hourly proxy or opt-in GB NESO actuals")
+    parser.add_argument("--carbon-source", choices=CARBON_SOURCES, default="legacy-proxy",
+                        help="CIASC only: static Korean proxy, GB NESO actuals, or opt-in KPX mix estimate")
     parser.add_argument("--summary-only", action="store_true",
                         help="기존 로그 파일 요약만 출력")
     parser.add_argument("--compare",      action="store_true",
                         help="b1/b2/ciasc 로그를 읽어 표 1 형식으로 비교 출력")
     args = parser.parse_args()
-    if args.carbon_source == "gb-neso" and args.mode != "ciasc":
-        parser.error("--carbon-source gb-neso requires --mode ciasc")
+    if args.carbon_source != "legacy-proxy" and args.mode != "ciasc":
+        parser.error(f"--carbon-source {args.carbon_source} requires --mode ciasc")
 
     # 로그 파일 기본값: ciasc 모드는 alpha값 포함 (예: ciasc_0.25_eval_log.jsonl)
     if args.log_file:
         log_path = Path(args.log_file)
-    elif args.carbon_source == "gb-neso":
-        log_path = Path(f"ciasc_gb_neso_alpha{args.alpha}_eval_log.jsonl")
+    elif args.carbon_source != "legacy-proxy":
+        source_slug = args.carbon_source.replace("-", "_")
+        log_path = Path(f"ciasc_{source_slug}_alpha{args.alpha}_eval_log.jsonl")
     elif args.mode == "ciasc":
         log_path = Path(f"ciasc_alpha{args.alpha}_eval_log.jsonl")
     else:

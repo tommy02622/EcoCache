@@ -43,9 +43,52 @@ formula clips below that intensity. Different actual values on that side of
 the scale can result in identical thresholds. Offline route tests show the
 wiring and fallback, not any quality, latency, or emissions improvement.
 
-Korean [KPX data](https://new.kpx.or.kr/powerSource.es?device=chart&mid=a10606030000)
-provides generation in MW, not a carbon-intensity figure. A KR adapter would
-need either an authorized region-specific intensity feed, or a separately
-audited production-mix estimate with explicit factors, storage/unknown
-handling, uncertainty and timestamp validation. Never silently substitute
-GB intensity for Korean data.
+Never substitute GB intensity for Korean data. The opt-in Korean path below
+uses a generation-mix estimate, not a Korean carbon-intensity API.
+
+## Korean generation-mix estimate (opt-in)
+
+```sh
+python -m kpx_signal
+python -m unittest test_kpx_signal test_carbon_signal test_cache_policy
+python run_eval.py --mode ciasc --carbon-source kr-kpx-mix --test-file test_queries.json
+```
+
+The first command needs no API key or installed search services. It reads the
+public KPX chart over HTTPS; this is an HTML data interface, not a supported
+carbon-intensity API. The chart contains observed market output by fuel in MW.
+The default legacy policy and separate GB option remain unchanged.
+
+The experimental input is the generation-weighted average of **mapped market
+sources only**, in estimated gCO₂e/kWh, using technology median lifecycle factors
+from [IPCC AR5 WGIII Annex III, Table A.III.2](https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf).
+Mappings: coal and domestic coal 820 (pulverized coal proxy for both), gas 490
+(combined-cycle proxy), nuclear 12, conventional hydro 24, wind 11 (onshore
+proxy), market solar 48 (utility PV proxy). Technology mixes within fuel
+groups are not known. Oil, mixed categories, and positive battery/pumped
+storage output are not assigned zero emissions: they count against the mapped
+share. Negative storage values are consumption, not generation. KPX solar
+PPA/BTM estimates and imports, losses, and storage charging history are not
+included. The mapped share is computed over the reported market categories,
+**not** over total Korean generation or electricity consumption.
+
+A timestamp older than 20 minutes, a future value, a failed fetch, a changed
+schema or under 90% mapped output returns the fixed 0.90 threshold rather
+than a made-up number. The 90% threshold is a guard, not a statistical error
+bound. The imported cache-policy formula is not re-calibrated for lifecycle
+units. This is not measured or official KEPCO/KPX carbon intensity and is
+unsuitable for carbon accounting, emission-saving claims, or production use.
+
+Two KR chart observations, replayed through the actual evaluation routing code
+with the same stub QA similarity of 0.7100, produced:
+
+| KPX time (KST) | Covered market output | Estimated gCO₂e/kWh | Threshold | Route |
+|---|---:|---:|---:|---|
+| 2026-12-15 21:50 | 92.83% | 462.56 | 0.7124 | Documents |
+| 2026-12-16 08:00 | 94.28% | 467.04 | 0.7080 | QA cache |
+| Same 08:00 observation replayed at 08:21 | 94.28% | not used | 0.9000 | Documents |
+
+The 08:00 record was also fetched live from the command and when running the
+real evaluation control path. The archived 21:50 response was replayed offline.
+The query scores were stubs, not measurements from Qdrant or a language model;
+this verifies routing, not answer quality.
