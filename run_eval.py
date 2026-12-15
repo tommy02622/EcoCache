@@ -55,7 +55,7 @@ def _get_ciasc_threshold(alpha: float = 0.15) -> float:
     opt = get_optimizer()
     ci = opt.get_current_ci()
     theta = opt.get_adaptive_threshold(ci=ci, alpha=alpha)
-    print(f"  [CIASC] 현재 CI={ci:.0f} gCO2/kWh, α={alpha} → θ(t)={theta:.4f}")
+    print(f"  [CIASC] 고정 시간대 프록시 CI={ci:.0f} gCO2/kWh, α={alpha} → θ(t)={theta:.4f}")
     return theta
 
 
@@ -64,9 +64,17 @@ def _get_ciasc_threshold(alpha: float = 0.15) -> float:
 def run_eval(test_file: Path, log_file: Path,
              category_filter: str | None = None,
              mode: str = "b2",
-             alpha: float = 0.15) -> list[dict]:
+             alpha: float = 0.15, *, carbon_source: str = "legacy-proxy") -> list[dict]:
     """test_queries.json을 읽어 전체 실행, 결과 반환."""
     from query import log_result, rag_search
+    if carbon_source not in {"legacy-proxy", "gb-neso"}:
+        raise ValueError("unknown carbon source")
+    if carbon_source == "gb-neso" and mode != "ciasc":
+        raise ValueError("GB NESO is only available in CIASC mode")
+    live_signal = None
+    if carbon_source == "gb-neso":
+        from carbon_signal import NesoSource
+        live_signal = NesoSource()
 
     tests = json.loads(test_file.read_text(encoding="utf-8"))
 
@@ -100,9 +108,14 @@ def run_eval(test_file: Path, log_file: Path,
         expected = test.get("expected_source", "either")
         exp_docs = test.get("expected_doc_ids", [])
 
-        # CIASC는 질문마다 θ(t) 재계산
-        if mode == "ciasc":
+        carbon_policy = None
+        if live_signal is not None:
+            threshold, carbon_policy = live_signal.decide(alpha=alpha, fallback=MODES["b2"]["threshold"])
+        elif mode == "ciasc":
             threshold = _get_ciasc_threshold(alpha=alpha)
+            carbon_policy = {"source": "legacy_hourly_table", "grid": "KR",
+                             "status": "static_proxy", "policy": "adaptive_proxy",
+                             "threshold": threshold}
 
         print(f"[{i:02d}/{len(tests)}] {tid} ({test.get('category','')}) — {query[:50]}")
 
@@ -110,6 +123,8 @@ def run_eval(test_file: Path, log_file: Path,
         result = rag_search(query, threshold=threshold, cache_enabled=mode != "b1")
         latency_ms = (time.perf_counter() - t_start) * 1000
 
+        if carbon_policy is not None:
+            result["carbon_policy"] = carbon_policy
         log_result(result, log_file=log_file)
 
         # Query results carry measured metrics under this key.
@@ -345,15 +360,21 @@ if __name__ == "__main__":
     parser.add_argument("--category",     default=None)
     parser.add_argument("--alpha",         type=float, default=0.15,
                         help="CIASC α값 (기본: 0.15, 논문 실험: 0.25 / 0.50 / 1.00)")
+    parser.add_argument("--carbon-source", choices=("legacy-proxy", "gb-neso"), default="legacy-proxy",
+                        help="CIASC only: legacy Korean hourly proxy or opt-in GB NESO actuals")
     parser.add_argument("--summary-only", action="store_true",
                         help="기존 로그 파일 요약만 출력")
     parser.add_argument("--compare",      action="store_true",
                         help="b1/b2/ciasc 로그를 읽어 표 1 형식으로 비교 출력")
     args = parser.parse_args()
+    if args.carbon_source == "gb-neso" and args.mode != "ciasc":
+        parser.error("--carbon-source gb-neso requires --mode ciasc")
 
     # 로그 파일 기본값: ciasc 모드는 alpha값 포함 (예: ciasc_0.25_eval_log.jsonl)
     if args.log_file:
         log_path = Path(args.log_file)
+    elif args.carbon_source == "gb-neso":
+        log_path = Path(f"ciasc_gb_neso_alpha{args.alpha}_eval_log.jsonl")
     elif args.mode == "ciasc":
         log_path = Path(f"ciasc_alpha{args.alpha}_eval_log.jsonl")
     else:
@@ -375,7 +396,7 @@ if __name__ == "__main__":
     records = run_eval(test_path, log_path,
                        category_filter=args.category,
                        mode=args.mode,
-                       alpha=args.alpha)
+                       alpha=args.alpha, carbon_source=args.carbon_source)
     print_summary(records, args.mode)
     print(f"전체 로그 요약:")
     summarize_log(log_path)

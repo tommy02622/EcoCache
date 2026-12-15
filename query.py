@@ -158,6 +158,8 @@ def log_result(result: dict, log_file: str | Path = "eval_log.jsonl", filters: d
             for index, item in enumerate(result["results"])
         ],
     }
+    if "carbon_policy" in result:
+        entry["carbon_policy"] = result["carbon_policy"]
     with open(log_file, "a", encoding="utf-8") as file:
         file.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
