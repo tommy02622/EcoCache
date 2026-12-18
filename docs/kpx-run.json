@@ -1,0 +1,705 @@
+{
+  "signal": {
+    "source": "kpx_public_generation_chart",
+    "grid": "KR",
+    "status": "generation_mix_estimate",
+    "fetched_at": "2026-12-18T15:20:02.462223+00:00",
+    "observed_at": "2026-12-19T00:15:00+09:00",
+    "method": "ipcc_ar5_lifecycle_mapped_market_mix_v1",
+    "mapped_share_of_reported_market_output": 0.9382741307260662,
+    "estimated_gco2e_per_kwh": 450.12270622003155,
+    "policy": "adaptive_proxy",
+    "threshold": 0.7249
+  },
+  "inputs": "80a9c98a4faac30fa48034652f5a10ab9c21eca36aa4f06fcc9b644588af553e",
+  "results": {
+    "no_cache": {
+      "threshold": null,
+      "queries": 80,
+      "cache_hits": 0,
+      "cache_hit_ids": [],
+      "cache_wrong_source_ids": [],
+      "out_of_scope_cache_hits": [],
+      "out_of_scope": 2,
+      "labeled_sources": 78,
+      "unique_urls": 105,
+      "top1_url_matches": 49,
+      "top1_source_matches": 47,
+      "top1_miss_ids": [
+        "q001",
+        "q002",
+        "q008",
+        "q009",
+        "q010",
+        "q011",
+        "q012",
+        "q013",
+        "q017",
+        "q018",
+        "q019",
+        "q020",
+        "q021",
+        "q025",
+        "q027",
+        "q028",
+        "q031",
+        "q037",
+        "q038",
+        "q042",
+        "q044",
+        "q046",
+        "q047",
+        "q059",
+        "q060",
+        "q062",
+        "q063",
+        "q064",
+        "q076",
+        "q077",
+        "q078"
+      ],
+      "topcit": {
+        "exact": 14,
+        "correct_abstentions": 5,
+        "document_lookups": 14,
+        "cases": [
+          {
+            "id": "deadline-plain",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "group_deadline",
+              "date": "2026-04-08",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "deadline-indirect",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "group_deadline",
+              "date": "2026-04-08",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "deadline-distractor",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "group_deadline",
+              "date": "2026-04-08",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "deadline-next",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 26,
+              "field": "group_deadline",
+              "date": "2026-09-04",
+              "provisional": true,
+              "citation": "inha_notice_014"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/171821/artclView.do"
+          },
+          {
+            "id": "deadline-provisional",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 26,
+              "field": "group_deadline",
+              "date": "2026-09-04",
+              "provisional": true,
+              "citation": "inha_notice_014"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/171821/artclView.do"
+          },
+          {
+            "id": "deadline-typo",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 26,
+              "field": "group_deadline",
+              "date": "2026-09-04",
+              "provisional": true,
+              "citation": "inha_notice_014"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/171821/artclView.do"
+          },
+          {
+            "id": "exam-plain",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "exam_date",
+              "date": "2026-05-16",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "exam-indirect",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "exam_date",
+              "date": "2026-05-16",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "exam-typo",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "exam_date",
+              "date": "2026-05-16",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "unknown-round",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          },
+          {
+            "id": "unknown-field",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          },
+          {
+            "id": "unknown-personal",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          },
+          {
+            "id": "unknown-ambiguity",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          },
+          {
+            "id": "unknown-domain",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          }
+        ]
+      }
+    },
+    "fixed": {
+      "threshold": 0.9,
+      "queries": 80,
+      "cache_hits": 0,
+      "cache_hit_ids": [],
+      "cache_wrong_source_ids": [],
+      "out_of_scope_cache_hits": [],
+      "out_of_scope": 2,
+      "labeled_sources": 78,
+      "unique_urls": 105,
+      "top1_url_matches": 49,
+      "top1_source_matches": 47,
+      "top1_miss_ids": [
+        "q001",
+        "q002",
+        "q008",
+        "q009",
+        "q010",
+        "q011",
+        "q012",
+        "q013",
+        "q017",
+        "q018",
+        "q019",
+        "q020",
+        "q021",
+        "q025",
+        "q027",
+        "q028",
+        "q031",
+        "q037",
+        "q038",
+        "q042",
+        "q044",
+        "q046",
+        "q047",
+        "q059",
+        "q060",
+        "q062",
+        "q063",
+        "q064",
+        "q076",
+        "q077",
+        "q078"
+      ],
+      "topcit": {
+        "exact": 14,
+        "correct_abstentions": 5,
+        "document_lookups": 14,
+        "cases": [
+          {
+            "id": "deadline-plain",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "group_deadline",
+              "date": "2026-04-08",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "deadline-indirect",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "group_deadline",
+              "date": "2026-04-08",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "deadline-distractor",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "group_deadline",
+              "date": "2026-04-08",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "deadline-next",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 26,
+              "field": "group_deadline",
+              "date": "2026-09-04",
+              "provisional": true,
+              "citation": "inha_notice_014"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/171821/artclView.do"
+          },
+          {
+            "id": "deadline-provisional",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 26,
+              "field": "group_deadline",
+              "date": "2026-09-04",
+              "provisional": true,
+              "citation": "inha_notice_014"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/171821/artclView.do"
+          },
+          {
+            "id": "deadline-typo",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 26,
+              "field": "group_deadline",
+              "date": "2026-09-04",
+              "provisional": true,
+              "citation": "inha_notice_014"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/171821/artclView.do"
+          },
+          {
+            "id": "exam-plain",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "exam_date",
+              "date": "2026-05-16",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "exam-indirect",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "exam_date",
+              "date": "2026-05-16",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "exam-typo",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "exam_date",
+              "date": "2026-05-16",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "unknown-round",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          },
+          {
+            "id": "unknown-field",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          },
+          {
+            "id": "unknown-personal",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          },
+          {
+            "id": "unknown-ambiguity",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          },
+          {
+            "id": "unknown-domain",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          }
+        ]
+      }
+    },
+    "kpx": {
+      "threshold": 0.7249,
+      "queries": 80,
+      "cache_hits": 10,
+      "cache_hit_ids": [
+        "q017",
+        "q020",
+        "q045",
+        "q055",
+        "q061",
+        "q063",
+        "q065",
+        "q068",
+        "q070",
+        "q075"
+      ],
+      "cache_wrong_source_ids": [
+        "q017",
+        "q020",
+        "q045"
+      ],
+      "out_of_scope_cache_hits": [],
+      "out_of_scope": 2,
+      "labeled_sources": 78,
+      "unique_urls": 105,
+      "top1_url_matches": 48,
+      "top1_source_matches": 47,
+      "top1_miss_ids": [
+        "q001",
+        "q002",
+        "q008",
+        "q009",
+        "q010",
+        "q011",
+        "q012",
+        "q013",
+        "q017",
+        "q018",
+        "q019",
+        "q020",
+        "q021",
+        "q025",
+        "q027",
+        "q028",
+        "q031",
+        "q037",
+        "q038",
+        "q042",
+        "q044",
+        "q045",
+        "q046",
+        "q047",
+        "q059",
+        "q060",
+        "q062",
+        "q064",
+        "q076",
+        "q077",
+        "q078"
+      ],
+      "topcit": {
+        "exact": 14,
+        "correct_abstentions": 5,
+        "document_lookups": 12,
+        "cases": [
+          {
+            "id": "deadline-plain",
+            "route": "qa_pairs",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "group_deadline",
+              "date": "2026-04-08",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "deadline-indirect",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "group_deadline",
+              "date": "2026-04-08",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "deadline-distractor",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "group_deadline",
+              "date": "2026-04-08",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "deadline-next",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 26,
+              "field": "group_deadline",
+              "date": "2026-09-04",
+              "provisional": true,
+              "citation": "inha_notice_014"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/171821/artclView.do"
+          },
+          {
+            "id": "deadline-provisional",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 26,
+              "field": "group_deadline",
+              "date": "2026-09-04",
+              "provisional": true,
+              "citation": "inha_notice_014"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/171821/artclView.do"
+          },
+          {
+            "id": "deadline-typo",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 26,
+              "field": "group_deadline",
+              "date": "2026-09-04",
+              "provisional": true,
+              "citation": "inha_notice_014"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/171821/artclView.do"
+          },
+          {
+            "id": "exam-plain",
+            "route": "qa_pairs",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "exam_date",
+              "date": "2026-05-16",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "exam-indirect",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "exam_date",
+              "date": "2026-05-16",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "exam-typo",
+            "route": "documents",
+            "correct": true,
+            "answer": {
+              "round": 25,
+              "field": "exam_date",
+              "date": "2026-05-16",
+              "provisional": false,
+              "citation": "inha_notice_002"
+            },
+            "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/179410/artclView.do"
+          },
+          {
+            "id": "unknown-round",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          },
+          {
+            "id": "unknown-field",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          },
+          {
+            "id": "unknown-personal",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          },
+          {
+            "id": "unknown-ambiguity",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          },
+          {
+            "id": "unknown-domain",
+            "route": "documents",
+            "correct": true,
+            "answer": null,
+            "url": null
+          }
+        ]
+      }
+    },
+    "agree": {
+      "threshold": 0.7249,
+      "queries": 80,
+      "cache_hits": 9,
+      "cache_hit_ids": [
+        "q017",
+        "q020",
+        "q055",
+        "q061",
+        "q063",
+        "q065",
+        "q068",
+        "q070",
+        "q075"
+      ],
+      "cache_wrong_source_ids": [
+        "q017",
+        "q020"
+      ],
+      "out_of_scope_cache_hits": [],
+      "out_of_scope": 2,
+      "labeled_sources": 78,
+      "unique_urls": 105,
+      "top1_url_matches": 49,
+      "top1_source_matches": 48,
+      "top1_miss_ids": [
+        "q001",
+        "q002",
+        "q008",
+        "q009",
+        "q010",
+        "q011",
+        "q012",
+        "q013",
+        "q017",
+        "q018",
+        "q019",
+        "q020",
+        "q021",
+        "q025",
+        "q027",
+        "q028",
+        "q031",
+        "q037",
+        "q038",
+        "q042",
+        "q044",
+        "q046",
+        "q047",
+        "q059",
+        "q060",
+        "q062",
+        "q064",
+        "q076",
+        "q077",
+        "q078"
+      ]
+    }
+  }
+}

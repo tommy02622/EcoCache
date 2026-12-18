@@ -129,8 +129,9 @@ class Retriever:
             return []
         return [row[-1] for row in sorted(highest, key=lambda row: row[1:3])]
 
-    def search(self, query, *, mode="no_cache", ci=425):
-        threshold = adaptive_threshold(ci) if mode == "adaptive" else 0.90
+    def search(self, query, *, mode="no_cache", ci=425, threshold=None):
+        if threshold is None:
+            threshold = adaptive_threshold(ci) if mode == "adaptive" else 0.90
 
         def qa():
             key = request(query)

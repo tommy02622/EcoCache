@@ -6,7 +6,7 @@
 ./carbon_metrics.jsonl
 
 # Python cache
-./__pycache__
+__pycache__/
 
 # Environment variables
-./.env
+.env
